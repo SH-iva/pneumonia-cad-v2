@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pneumonia CAD v2 — Clinical AI Research Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Mandatory Clinical Safety Banner (Problem #11) -->
+  <div class="safety-banner" role="alert">
+    <span>&#9888;</span>
+    <span>RESEARCH PROTOTYPE ONLY — NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DECISIONS</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">CXR</div>
+      <div>
+        <div class="brand-title">Pneumonia CAD Research Suite <span class="badge-version">v2.0</span></div>
+        <div class="card-subtitle">Multi-Model Transfer Learning &bull; Patient-Grouped Evaluation &bull; Grad-CAM++</div>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="mode-pill" id="api-status-pill">Checking backend...</span>
+      <span>Threshold: <strong id="topbar-threshold">0.10 (Recall-Prioritized)</strong></span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-btn active" data-tab="tab-analyze">Analyze X-Ray</button>
+        <button class="nav-btn" data-tab="tab-comparison">Original vs. Upgraded</button>
+        <button class="nav-btn" data-tab="tab-benchmarks">Model Benchmarks</button>
+        <button class="nav-btn" data-tab="tab-errors">Bacterial vs. Viral Errors</button>
+      </div>
+      <div class="sidebar-footer">
+        <div>B.Tech Major Project Upgrade</div>
+        <div>MLR Institute of Technology</div>
+        <strong>RESEARCH USE ONLY</strong>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- TAB 1: ANALYZE X-RAY -->
+      <section id="tab-analyze" class="view-panel active">
+        <div class="grid-3">
+          <!-- Left Card: Chest X-Ray & Grad-CAM++ -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pediatric Chest X-Ray (A-P View)</h2>
+                <p class="card-subtitle" id="image-meta">Upload PNG/JPEG radiograph or load demo case</p>
+              </div>
+              <span class="pill-teal">Grad-CAM++</span>
+            </div>
+
+            <label class="dropzone" id="dropzone" for="cxr-file">
+              <input type="file" id="cxr-file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+              <span class="dropzone-cta">&#8682; Upload Chest X-Ray (PNG / JPEG)</span>
+              <div class="dropzone-label">or drag &amp; drop an X-ray image into this box</div>
+              <div class="dropzone-hint">Max 10 MB &bull; Processed locally &bull; Never stored with PHI</div>
+            </label>
+
+            <div class="viewer-frame">
+              <div class="viewer-placeholder" id="viewer-placeholder">
+                No radiograph selected.<br />Upload an X-ray or click <strong>Run Demo Preview</strong>.
+              </div>
+              <img id="xray-preview" alt="Uploaded Chest X-Ray" style="display:none;" />
+              <img id="gradcam-overlay" alt="Grad-CAM++ Heatmap Overlay" style="display:none; opacity:0.65;" />
+            </div>
+
+            <div class="gradcam-controls">
+              <div class="control-row">
+                <label for="gradcam-toggle">Grad-CAM++ Heatmap Overlay</label>
+                <label class="switch">
+                  <input type="checkbox" id="gradcam-toggle" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="control-row">
+                <span>Overlay Opacity: <strong id="opacity-val">65%</strong></span>
+                <input type="range" id="gradcam-opacity" min="0" max="100" value="65" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Card: Calibrated Probabilities & Screening Flag -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Calibrated 3-Class Probability</h2>
+                <p class="card-subtitle">Multiclass posterior distribution &amp; recall-focused screening</p>
+              </div>
+            </div>
+
+            <label class="field-label" for="model-select">Model Architecture</label>
+            <select class="select" id="model-select">
+              <option value="densenet121">DenseNet121 (Best Model — v2)</option>
+            </select>
+
+            <button class="btn btn-primary" id="btn-analyze" type="button">Analyze Chest X-Ray</button>
+            <button class="btn btn-secondary" id="btn-demo" type="button">Run Demo Preview (No Weights Needed)</button>
+
+            <div class="triage-box flag-low" id="triage-box">
+              <div id="triage-text"><strong>Awaiting analysis.</strong> Select a chest X-ray to compute probabilities.</div>
+              <span class="triage-badge" id="triage-badge">RECALL-PRIORITIZED THRESHOLD 0.10</span>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-header">
+                <span>Pneumonia-Bacterial</span>
+                <span id="prob-bact-val">—</span>
+              </div>
+              <div class="prob-track"><div class="prob-fill fill-bact" id="prob-bact-bar" style="width:0%"></div></div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-header">
+                <span>Pneumonia-Viral</span>
+                <span id="prob-viral-val">—</span>
+              </div>
+              <div class="prob-track"><div class="prob-fill fill-viral" id="prob-viral-bar" style="width:0%"></div></div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-header">
+                <span>Normal</span>
+                <span id="prob-norm-val">—</span>
+              </div>
+              <div class="prob-track"><div class="prob-fill fill-normal" id="prob-norm-bar" style="width:0%"></div></div>
+            </div>
+
+            <p class="card-subtitle" id="guidance-text" style="margin-top:10px;">
+              Clinical limitations: trained primarily on pediatric AP radiographs; Bacterial vs. Viral features overlap radiographically.
+            </p>
+          </div>
+
+          <!-- Right Card: Constrained Email Notification + Mini Thesis Comparison -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Email Research Summary</h2>
+                <p class="card-subtitle">Opt-in, safety-filtered summary (no prescriptive advice)</p>
+              </div>
+            </div>
+
+            <form id="email-form">
+              <label class="field-label" for="recipient-email">Recipient Email</label>
+              <input class="input" type="email" id="recipient-email" placeholder="researcher@institution.edu" required />
+
+              <label class="field-label" for="case-tag">Anonymized Case Tag (No Patient Names)</label>
+              <input class="input" type="text" id="case-tag" value="CXR-RESEARCH-001" maxlength="64" required />
+
+              <label class="ack-box" for="safety-ack">
+                <input type="checkbox" id="safety-ack" required />
+                <span><strong>MANDATORY SAFETY ACKNOWLEDGMENT:</strong> I acknowledge this is a RESEARCH PROTOTYPE ONLY and NOT for clinical diagnosis or treatment.</span>
+              </label>
+
+              <button class="btn btn-primary" type="submit" id="btn-send-email">Send Research Summary</button>
+              <div class="status-msg" id="email-status"></div>
+            </form>
+
+            <div class="mini-strip">
+              <h4>Original Thesis Baseline (N=150, Unaltered)</h4>
+              <table>
+                <thead>
+                  <tr><th>Model</th><th class="num">Claimed</th><th class="num">Actual</th><th class="num">Macro F1</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>MobileNet</td><td class="num">93.0%</td><td class="num">93.3%</td><td class="num">0.933</td></tr>
+                  <tr><td>Hybrid LSTM</td><td class="num">92.0%</td><td class="num">92.0%</td><td class="num">0.919</td></tr>
+                  <tr><td>EfficientNet-V2</td><td class="num">80.0%</td><td class="num warn-text">51.3%</td><td class="num warn-text">0.507</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORIGINAL VS UPGRADED -->
+      <section id="tab-comparison" class="view-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Original Thesis (2025, Unaltered) vs. Upgraded System (v2)</h2>
+              <p class="card-subtitle">Live comparison loaded from <code>/api/comparison</code> (Problem Statement #13)</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="comparison-table-container">
+            Loading comparison metrics...
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MODEL BENCHMARKS -->
+      <section id="tab-benchmarks" class="view-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Upgraded v2 Benchmark Protocol (Problems #1–#6, #9–#10)</h2>
+              <p class="card-subtitle">Patient-grouped splits, balanced class weights, ResNet50 baseline, and Kaggle/Colab reproducibility</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Architecture</th><th>Role in v2</th><th>Input Scaling</th><th>Fine-Tuning Protocol</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ResNet50</td><td>Added baseline to verify abstract claim (#6)</td><td>Caffe BGR zero-center</td><td>2-stage: frozen head &rarr; top 30% (BN frozen)</td><td id="status-resnet50">Ready for GPU Run</td></tr>
+                <tr><td>MobileNetV2</td><td>Upgraded lightweight reference</td><td>[-1, 1] inside graph</td><td>2-stage: frozen head &rarr; top 30% (BN frozen)</td><td id="status-mobilenetv2">Ready for GPU Run</td></tr>
+                <tr><td>EfficientNetV2-S</td><td>Fixes 51.3% thesis collapse (#5)</td><td>[0, 255] preserved</td><td>2-stage: frozen head &rarr; top 30% (BN frozen)</td><td id="status-efficientnetv2s">Ready for GPU Run</td></tr>
+                <tr><td>DenseNet121</td><td>CheXNet chest-radiograph standard</td><td>DenseNet norm</td><td>2-stage: frozen head &rarr; top 30% (BN frozen)</td><td id="status-densenet121">Ready for GPU Run</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ERROR ANALYSIS -->
+      <section id="tab-errors" class="view-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bacterial vs. Viral Pneumonia Error Analysis (Problem Statement #7)</h2>
+              <p class="card-subtitle">Why Bacterial &harr; Viral accounts for 90% of MobileNet's original errors</p>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--slate-800); margin-bottom:12px;">
+            In the unaltered 2025 thesis (Fig. 7.2, N=150), MobileNet made 10 total errors: <strong>9 of 10 (90.0%)</strong> were Bacterial &harr; Viral confusions (4 Bacterial misclassified as Viral; 5 Viral misclassified as Bacterial), while only 1 Pneumonia case was missed as Normal. Radiographically, early lobar consolidation and severe diffuse interstitial viral patterns overlap substantially.
+          </p>
+          <p style="font-size:0.84rem; color:var(--slate-600);">
+            After executing <code>notebooks/train_and_evaluate_colab_kaggle.ipynb</code>, the top high-confidence Bacterial &harr; Viral misclassifications and missed Pneumonia cases are saved to <code>results/upgraded_metrics.json</code> for side-by-side Grad-CAM++ clinical review.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local runtime uploads & large model weights (>100 MB exceeds GitHub limit)
+uploads/
+saved_models/*.keras
+saved_models/*.h5
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Logs
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

@@ -1,0 +1,81 @@
+{
+  "cohort": "RSNA Pneumonia Detection Challenge (Adult External Cohort)",
+  "n_unique_patients": 2000,
+  "n_pneumonia": 451,
+  "n_normal": 1549,
+  "seed": 42,
+  "models": {
+    "densenet121": {
+      "at_val_recall_threshold": {
+        "cohort_name": "RSNA (Val Recall Threshold)",
+        "n_samples": 2000,
+        "pneumonia_threshold": 0.1,
+        "roc_auc": 0.7618,
+        "accuracy": 0.2915,
+        "accuracy_ci95": [
+          0.272,
+          0.3118
+        ],
+        "sensitivity": 0.9933,
+        "sensitivity_ci95": [
+          0.9806,
+          0.9977
+        ],
+        "specificity": 0.0872,
+        "specificity_ci95": [
+          0.0741,
+          0.1022
+        ],
+        "confusion_matrix_binary": [
+          [
+            135,
+            1414
+          ],
+          [
+            3,
+            448
+          ]
+        ]
+      },
+      "at_0_50_threshold": {
+        "cohort_name": "RSNA (0.50 Threshold)",
+        "n_samples": 2000,
+        "pneumonia_threshold": 0.5,
+        "roc_auc": 0.7618,
+        "accuracy": 0.469,
+        "accuracy_ci95": [
+          0.4472,
+          0.4909
+        ],
+        "sensitivity": 0.9357,
+        "sensitivity_ci95": [
+          0.9092,
+          0.9549
+        ],
+        "specificity": 0.3331,
+        "specificity_ci95": [
+          0.3101,
+          0.357
+        ],
+        "confusion_matrix_binary": [
+          [
+            516,
+            1033
+          ],
+          [
+            29,
+            422
+          ]
+        ]
+      },
+      "domain_shift_vs_internal": {
+        "internal_binary_roc_auc": 0.991,
+        "external_binary_roc_auc": 0.7618,
+        "delta_roc_auc": -0.2292,
+        "delta_sensitivity": 0.0176,
+        "delta_specificity": -0.6457,
+        "domain_shift_note": "Cross-cohort evaluation from pediatric Guangzhou chest X-rays to an external cohort quantifies real-world generalization drop caused by scanner, patient age, and labeling differences."
+      }
+    }
+  }
+}

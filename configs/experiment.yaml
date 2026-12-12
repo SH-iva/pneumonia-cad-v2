@@ -1,0 +1,47 @@
+# Reproducible Experiment Configuration — Pneumonia CAD v2
+project:
+  name: "Automated Pneumonia Classification v2"
+  original_thesis: "MLR Institute of Technology (2024-2025)"
+  seed: 42
+
+classes:
+  - Normal
+  - Pneumonia-Bacterial
+  - Pneumonia-Viral
+
+data:
+  image_size: [224, 224]
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  n_cv_folds: 5
+  group_by_patient_id: true
+  use_class_weights: true
+  kaggle_dataset_slug: "paultimothymooney/chest-xray-pneumonia"
+  external_validation_slug: "rsna-pneumonia-detection-challenge"
+
+training:
+  batch_size: 32
+  stage1_epochs: 8
+  stage1_lr: 1.0e-3
+  stage2_epochs: 15
+  stage2_lr: 1.0e-5
+  unfreeze_top_fraction: 0.30
+  freeze_batchnorm_in_finetune: true
+  early_stopping_patience: 5
+  label_smoothing: 0.05
+  models:
+    - resnet50
+    - mobilenetv2
+    - efficientnetv2s
+    - densenet121
+
+clinical_safety:
+  pneumonia_screening_threshold: 0.35
+  min_specificity_floor: 0.80
+  disclaimer: >-
+    RESEARCH PROTOTYPE ONLY — NOT A MEDICAL DEVICE. Output probabilities and
+    Grad-CAM++ overlays are intended solely for academic evaluation and must
+    never be used for clinical diagnosis, triage, or treatment decisions.
+    Always consult a qualified radiologist or physician.

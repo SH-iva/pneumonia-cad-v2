@@ -1,0 +1,1392 @@
+{
+  "resnet50": {
+    "n_samples": 1766,
+    "accuracy": 0.7571,
+    "accuracy_ci95": [
+      0.7365,
+      0.7765
+    ],
+    "macro_precision": 0.7374,
+    "macro_recall": 0.7611,
+    "macro_f1": 0.7443,
+    "weighted_f1": 0.7525,
+    "binary_pneumonia_sensitivity": 0.8965,
+    "binary_pneumonia_sensitivity_ci95": [
+      0.8787,
+      0.912
+    ],
+    "binary_normal_specificity": 0.9745,
+    "binary_normal_specificity_ci95": [
+      0.956,
+      0.9854
+    ],
+    "bacterial_viral_error_count": 283,
+    "total_error_count": 429,
+    "bacterial_viral_error_share": 0.6597,
+    "per_class": {
+      "Normal": {
+        "precision": 0.774,
+        "recall": 0.9745,
+        "recall_ci95": [
+          0.956,
+          0.9854
+        ],
+        "f1": 0.8628,
+        "support": 471
+      },
+      "Pneumonia-Bacterial": {
+        "precision": 0.8176,
+        "recall": 0.7278,
+        "recall_ci95": [
+          0.697,
+          0.7566
+        ],
+        "f1": 0.7701,
+        "support": 856
+      },
+      "Pneumonia-Viral": {
+        "precision": 0.6204,
+        "recall": 0.5809,
+        "recall_ci95": [
+          0.5342,
+          0.6261
+        ],
+        "f1": 0.6,
+        "support": 439
+      }
+    },
+    "confusion_matrix": [
+      [
+        459,
+        2,
+        10
+      ],
+      [
+        87,
+        623,
+        146
+      ],
+      [
+        47,
+        137,
+        255
+      ]
+    ],
+    "ovr_auc": {
+      "Normal": 0.9905,
+      "Pneumonia-Bacterial": 0.8785,
+      "Pneumonia-Viral": 0.8256,
+      "macro_ovr_auc": 0.8982
+    },
+    "ece": 0.0532,
+    "macro_f1_bootstrap_ci95": [
+      0.7241,
+      0.7642
+    ],
+    "recall_threshold_val": {
+      "threshold": 0.1,
+      "sensitivity": 0.9933,
+      "specificity": 0.8809
+    },
+    "bacterial_viral_error_analysis": {
+      "bacterial_predicted_as_viral_count": 146,
+      "viral_predicted_as_bacterial_count": 137,
+      "missed_pneumonia_as_normal_count": 134,
+      "avg_confidence_on_bv_errors": 0.7126,
+      "top_bacterial_to_viral_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1453_bacteria_3771.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.999,
+          "true_class_prob": 0.0005,
+          "margin": 0.9985
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1403_bacteria_3559.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9795,
+          "true_class_prob": 0.02,
+          "margin": 0.9595
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1667_bacteria_4418.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9691,
+          "true_class_prob": 0.016,
+          "margin": 0.9531
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person354_bacteria_1635.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9685,
+          "true_class_prob": 0.0267,
+          "margin": 0.9419
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1328_bacteria_3376.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9673,
+          "true_class_prob": 0.0305,
+          "margin": 0.9368
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1546_bacteria_4045.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9649,
+          "true_class_prob": 0.026,
+          "margin": 0.9389
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1537_bacteria_4020.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9466,
+          "true_class_prob": 0.0428,
+          "margin": 0.9038
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1484_bacteria_3878.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9441,
+          "true_class_prob": 0.0437,
+          "margin": 0.9005
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1610_bacteria_4240.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9381,
+          "true_class_prob": 0.0511,
+          "margin": 0.887
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1642_bacteria_4353.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9355,
+          "true_class_prob": 0.0572,
+          "margin": 0.8782
+        }
+      ],
+      "top_viral_to_bacterial_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1145_virus_1902.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.983,
+          "true_class_prob": 0.0133,
+          "margin": 0.9697
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person740_virus_1362.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9756,
+          "true_class_prob": 0.0241,
+          "margin": 0.9515
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person401_virus_797.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9744,
+          "true_class_prob": 0.0215,
+          "margin": 0.9529
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person401_virus_798.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9744,
+          "true_class_prob": 0.0215,
+          "margin": 0.9529
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person110_virus_207.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9732,
+          "true_class_prob": 0.0157,
+          "margin": 0.9574
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1298_virus_2226.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9658,
+          "true_class_prob": 0.0325,
+          "margin": 0.9333
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person96_virus_179.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9645,
+          "true_class_prob": 0.0349,
+          "margin": 0.9297
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1328_virus_2294.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9627,
+          "true_class_prob": 0.009,
+          "margin": 0.9537
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1176_virus_1998.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9553,
+          "true_class_prob": 0.0422,
+          "margin": 0.9131
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1159_virus_1944.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9493,
+          "true_class_prob": 0.0164,
+          "margin": 0.9329
+        }
+      ],
+      "missed_pneumonia_cases": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person813_virus_1449.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9962,
+          "true_class_prob": 0.0021,
+          "margin": 0.9941
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person32_bacteria_165.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9925,
+          "true_class_prob": 0.0053,
+          "margin": 0.9872
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person279_bacteria_1316.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9877,
+          "true_class_prob": 0.0017,
+          "margin": 0.986
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1469_virus_2547.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9874,
+          "true_class_prob": 0.0106,
+          "margin": 0.9768
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person275_virus_565.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9842,
+          "true_class_prob": 0.0115,
+          "margin": 0.9727
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person86_virus_159.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.984,
+          "true_class_prob": 0.0134,
+          "margin": 0.9707
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person8_bacteria_37.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9789,
+          "true_class_prob": 0.006,
+          "margin": 0.9729
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person316_bacteria_1470.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.962,
+          "true_class_prob": 0.0134,
+          "margin": 0.9486
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person280_bacteria_1318.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9599,
+          "true_class_prob": 0.0041,
+          "margin": 0.9558
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/test/PNEUMONIA/person154_bacteria_728.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9549,
+          "true_class_prob": 0.0164,
+          "margin": 0.9385
+        }
+      ],
+      "clinical_interpretation_note": "Bacterial pneumonia typically presents as focal lobar consolidation, whereas viral pneumonia shows diffuse interstitial patterns; early or mixed infections overlap radiographically, explaining why Bacterial <-> Viral dominates errors."
+    }
+  },
+  "mobilenetv2": {
+    "n_samples": 1766,
+    "accuracy": 0.739,
+    "accuracy_ci95": [
+      0.718,
+      0.7589
+    ],
+    "macro_precision": 0.7192,
+    "macro_recall": 0.7416,
+    "macro_f1": 0.7275,
+    "weighted_f1": 0.7361,
+    "binary_pneumonia_sensitivity": 0.9112,
+    "binary_pneumonia_sensitivity_ci95": [
+      0.8945,
+      0.9255
+    ],
+    "binary_normal_specificity": 0.9448,
+    "binary_normal_specificity_ci95": [
+      0.9203,
+      0.9621
+    ],
+    "bacterial_viral_error_count": 320,
+    "total_error_count": 461,
+    "bacterial_viral_error_share": 0.6941,
+    "per_class": {
+      "Normal": {
+        "precision": 0.7946,
+        "recall": 0.9448,
+        "recall_ci95": [
+          0.9203,
+          0.9621
+        ],
+        "f1": 0.8632,
+        "support": 471
+      },
+      "Pneumonia-Bacterial": {
+        "precision": 0.7969,
+        "recall": 0.715,
+        "recall_ci95": [
+          0.6838,
+          0.7442
+        ],
+        "f1": 0.7537,
+        "support": 856
+      },
+      "Pneumonia-Viral": {
+        "precision": 0.5662,
+        "recall": 0.5649,
+        "recall_ci95": [
+          0.5182,
+          0.6105
+        ],
+        "f1": 0.5656,
+        "support": 439
+      }
+    },
+    "confusion_matrix": [
+      [
+        445,
+        8,
+        18
+      ],
+      [
+        72,
+        612,
+        172
+      ],
+      [
+        43,
+        148,
+        248
+      ]
+    ],
+    "ovr_auc": {
+      "Normal": 0.982,
+      "Pneumonia-Bacterial": 0.8721,
+      "Pneumonia-Viral": 0.8112,
+      "macro_ovr_auc": 0.8884
+    },
+    "ece": 0.0411,
+    "macro_f1_bootstrap_ci95": [
+      0.7057,
+      0.7482
+    ],
+    "recall_threshold_val": {
+      "threshold": 0.11,
+      "sensitivity": 0.9933,
+      "specificity": 0.8149
+    },
+    "bacterial_viral_error_analysis": {
+      "bacterial_predicted_as_viral_count": 172,
+      "viral_predicted_as_bacterial_count": 148,
+      "missed_pneumonia_as_normal_count": 115,
+      "avg_confidence_on_bv_errors": 0.657,
+      "top_bacterial_to_viral_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1403_bacteria_3559.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9459,
+          "true_class_prob": 0.0497,
+          "margin": 0.8962
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1546_bacteria_4045.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9433,
+          "true_class_prob": 0.0513,
+          "margin": 0.892
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1571_bacteria_4110.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9254,
+          "true_class_prob": 0.0487,
+          "margin": 0.8767
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1528_bacteria_3991.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8794,
+          "true_class_prob": 0.084,
+          "margin": 0.7953
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1468_bacteria_3822.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.879,
+          "true_class_prob": 0.1163,
+          "margin": 0.7628
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1361_bacteria_3477.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8713,
+          "true_class_prob": 0.1228,
+          "margin": 0.7485
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1642_bacteria_4352.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8634,
+          "true_class_prob": 0.1324,
+          "margin": 0.731
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1539_bacteria_4022.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8583,
+          "true_class_prob": 0.1369,
+          "margin": 0.7215
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1610_bacteria_4240.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8577,
+          "true_class_prob": 0.1395,
+          "margin": 0.7183
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1328_bacteria_3376.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8556,
+          "true_class_prob": 0.1266,
+          "margin": 0.729
+        }
+      ],
+      "top_viral_to_bacterial_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1145_virus_1902.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9787,
+          "true_class_prob": 0.0144,
+          "margin": 0.9643
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person357_virus_734.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9764,
+          "true_class_prob": 0.0178,
+          "margin": 0.9587
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person357_virus_735.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9764,
+          "true_class_prob": 0.0178,
+          "margin": 0.9587
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person97_virus_180.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9742,
+          "true_class_prob": 0.0194,
+          "margin": 0.9548
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person262_virus_545.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9497,
+          "true_class_prob": 0.0498,
+          "margin": 0.8999
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1147_virus_1920.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9487,
+          "true_class_prob": 0.0288,
+          "margin": 0.9199
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person688_virus_1281.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9455,
+          "true_class_prob": 0.0375,
+          "margin": 0.908
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person688_virus_1282.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9455,
+          "true_class_prob": 0.0375,
+          "margin": 0.908
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1486_virus_2580.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9381,
+          "true_class_prob": 0.0588,
+          "margin": 0.8793
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person309_virus_632.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9351,
+          "true_class_prob": 0.0642,
+          "margin": 0.871
+        }
+      ],
+      "missed_pneumonia_cases": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1480_virus_2566.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9929,
+          "true_class_prob": 0.0051,
+          "margin": 0.9878
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person297_virus_614.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9916,
+          "true_class_prob": 0.0013,
+          "margin": 0.9903
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person275_virus_565.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9778,
+          "true_class_prob": 0.0181,
+          "margin": 0.9597
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/test/PNEUMONIA/person161_bacteria_762.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9764,
+          "true_class_prob": 0.0155,
+          "margin": 0.9609
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person813_virus_1449.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9686,
+          "true_class_prob": 0.0146,
+          "margin": 0.954
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person279_bacteria_1316.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9676,
+          "true_class_prob": 0.0243,
+          "margin": 0.9433
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1469_virus_2547.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9615,
+          "true_class_prob": 0.0246,
+          "margin": 0.9369
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person86_virus_159.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9603,
+          "true_class_prob": 0.0343,
+          "margin": 0.926
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person417_virus_850.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9591,
+          "true_class_prob": 0.0228,
+          "margin": 0.9364
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person295_bacteria_1390.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9452,
+          "true_class_prob": 0.027,
+          "margin": 0.9182
+        }
+      ],
+      "clinical_interpretation_note": "Bacterial pneumonia typically presents as focal lobar consolidation, whereas viral pneumonia shows diffuse interstitial patterns; early or mixed infections overlap radiographically, explaining why Bacterial <-> Viral dominates errors."
+    },
+    "mcnemar_vs_resnet50": {
+      "b": 138,
+      "c": 170,
+      "p_value": 0.07733,
+      "significant_0_05": false
+    }
+  },
+  "efficientnetv2s": {
+    "n_samples": 1766,
+    "accuracy": 0.7701,
+    "accuracy_ci95": [
+      0.7499,
+      0.7891
+    ],
+    "macro_precision": 0.7553,
+    "macro_recall": 0.7737,
+    "macro_f1": 0.7627,
+    "weighted_f1": 0.7703,
+    "binary_pneumonia_sensitivity": 0.9336,
+    "binary_pneumonia_sensitivity_ci95": [
+      0.9187,
+      0.9459
+    ],
+    "binary_normal_specificity": 0.9278,
+    "binary_normal_specificity_ci95": [
+      0.9008,
+      0.9479
+    ],
+    "bacterial_viral_error_count": 286,
+    "total_error_count": 406,
+    "bacterial_viral_error_share": 0.7044,
+    "per_class": {
+      "Normal": {
+        "precision": 0.8356,
+        "recall": 0.9278,
+        "recall_ci95": [
+          0.9008,
+          0.9479
+        ],
+        "f1": 0.8793,
+        "support": 471
+      },
+      "Pneumonia-Bacterial": {
+        "precision": 0.8299,
+        "recall": 0.7465,
+        "recall_ci95": [
+          0.7163,
+          0.7745
+        ],
+        "f1": 0.786,
+        "support": 856
+      },
+      "Pneumonia-Viral": {
+        "precision": 0.6004,
+        "recall": 0.6469,
+        "recall_ci95": [
+          0.6011,
+          0.6902
+        ],
+        "f1": 0.6228,
+        "support": 439
+      }
+    },
+    "confusion_matrix": [
+      [
+        437,
+        9,
+        25
+      ],
+      [
+        53,
+        639,
+        164
+      ],
+      [
+        33,
+        122,
+        284
+      ]
+    ],
+    "ovr_auc": {
+      "Normal": 0.985,
+      "Pneumonia-Bacterial": 0.8865,
+      "Pneumonia-Viral": 0.8434,
+      "macro_ovr_auc": 0.905
+    },
+    "ece": 0.0506,
+    "macro_f1_bootstrap_ci95": [
+      0.7425,
+      0.7811
+    ],
+    "recall_threshold_val": {
+      "threshold": 0.27,
+      "sensitivity": 0.9985,
+      "specificity": 0.8021
+    },
+    "bacterial_viral_error_analysis": {
+      "bacterial_predicted_as_viral_count": 164,
+      "viral_predicted_as_bacterial_count": 122,
+      "missed_pneumonia_as_normal_count": 86,
+      "avg_confidence_on_bv_errors": 0.6171,
+      "top_bacterial_to_viral_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1468_bacteria_3822.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9545,
+          "true_class_prob": 0.0313,
+          "margin": 0.9232
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1546_bacteria_4045.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.94,
+          "true_class_prob": 0.0535,
+          "margin": 0.8865
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1473_bacteria_3836.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9032,
+          "true_class_prob": 0.0923,
+          "margin": 0.811
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1639_bacteria_4345.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8791,
+          "true_class_prob": 0.0836,
+          "margin": 0.7955
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1321_bacteria_3359.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.865,
+          "true_class_prob": 0.1274,
+          "margin": 0.7376
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1609_bacteria_4239.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8573,
+          "true_class_prob": 0.139,
+          "margin": 0.7183
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1328_bacteria_3376.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8555,
+          "true_class_prob": 0.141,
+          "margin": 0.7145
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1403_bacteria_3559.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8534,
+          "true_class_prob": 0.143,
+          "margin": 0.7104
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person338_bacteria_1568.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.836,
+          "true_class_prob": 0.1493,
+          "margin": 0.6867
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1321_bacteria_3358.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8304,
+          "true_class_prob": 0.1625,
+          "margin": 0.6679
+        }
+      ],
+      "top_viral_to_bacterial_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person461_virus_950.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9749,
+          "true_class_prob": 0.0243,
+          "margin": 0.9506
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person110_virus_207.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9462,
+          "true_class_prob": 0.0516,
+          "margin": 0.8946
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1168_virus_1966.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9078,
+          "true_class_prob": 0.0912,
+          "margin": 0.8166
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person96_virus_179.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.8953,
+          "true_class_prob": 0.1028,
+          "margin": 0.7924
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person110_virus_206.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.8925,
+          "true_class_prob": 0.0875,
+          "margin": 0.805
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person293_virus_605.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.8805,
+          "true_class_prob": 0.1017,
+          "margin": 0.7788
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person309_virus_632.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.8782,
+          "true_class_prob": 0.1212,
+          "margin": 0.7569
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1176_virus_1996.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.8706,
+          "true_class_prob": 0.1262,
+          "margin": 0.7445
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person461_virus_949.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.868,
+          "true_class_prob": 0.114,
+          "margin": 0.7541
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person97_virus_180.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.8575,
+          "true_class_prob": 0.1304,
+          "margin": 0.7271
+        }
+      ],
+      "missed_pneumonia_cases": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person21_bacteria_73.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9881,
+          "true_class_prob": 0.0074,
+          "margin": 0.9807
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person422_bacteria_1853.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9068,
+          "true_class_prob": 0.0634,
+          "margin": 0.8434
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person493_bacteria_2087.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.8832,
+          "true_class_prob": 0.0728,
+          "margin": 0.8104
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/test/PNEUMONIA/person16_virus_47.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.8774,
+          "true_class_prob": 0.1056,
+          "margin": 0.7718
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person477_bacteria_2031.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.869,
+          "true_class_prob": 0.1027,
+          "margin": 0.7662
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person293_bacteria_1379.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.829,
+          "true_class_prob": 0.0675,
+          "margin": 0.7615
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person8_bacteria_37.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.8198,
+          "true_class_prob": 0.0406,
+          "margin": 0.7792
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person317_bacteria_1473.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.8138,
+          "true_class_prob": 0.0717,
+          "margin": 0.7421
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person275_virus_565.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.8055,
+          "true_class_prob": 0.1454,
+          "margin": 0.6601
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1374_bacteria_3507.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.8031,
+          "true_class_prob": 0.0203,
+          "margin": 0.7828
+        }
+      ],
+      "clinical_interpretation_note": "Bacterial pneumonia typically presents as focal lobar consolidation, whereas viral pneumonia shows diffuse interstitial patterns; early or mixed infections overlap radiographically, explaining why Bacterial <-> Viral dominates errors."
+    },
+    "mcnemar_vs_resnet50": {
+      "b": 172,
+      "c": 149,
+      "p_value": 0.21948,
+      "significant_0_05": false
+    }
+  },
+  "densenet121": {
+    "n_samples": 1766,
+    "accuracy": 0.7882,
+    "accuracy_ci95": [
+      0.7686,
+      0.8066
+    ],
+    "macro_precision": 0.7734,
+    "macro_recall": 0.7731,
+    "macro_f1": 0.766,
+    "weighted_f1": 0.7792,
+    "binary_pneumonia_sensitivity": 0.9181,
+    "binary_pneumonia_sensitivity_ci95": [
+      0.9019,
+      0.9319
+    ],
+    "binary_normal_specificity": 0.9788,
+    "binary_normal_specificity_ci95": [
+      0.9614,
+      0.9884
+    ],
+    "bacterial_viral_error_count": 258,
+    "total_error_count": 374,
+    "bacterial_viral_error_share": 0.6898,
+    "per_class": {
+      "Normal": {
+        "precision": 0.8131,
+        "recall": 0.9788,
+        "recall_ci95": [
+          0.9614,
+          0.9884
+        ],
+        "f1": 0.8882,
+        "support": 471
+      },
+      "Pneumonia-Bacterial": {
+        "precision": 0.8034,
+        "recall": 0.8213,
+        "recall_ci95": [
+          0.7942,
+          0.8455
+        ],
+        "f1": 0.8122,
+        "support": 856
+      },
+      "Pneumonia-Viral": {
+        "precision": 0.7037,
+        "recall": 0.5194,
+        "recall_ci95": [
+          0.4727,
+          0.5657
+        ],
+        "f1": 0.5976,
+        "support": 439
+      }
+    },
+    "confusion_matrix": [
+      [
+        461,
+        2,
+        8
+      ],
+      [
+        65,
+        703,
+        88
+      ],
+      [
+        41,
+        170,
+        228
+      ]
+    ],
+    "ovr_auc": {
+      "Normal": 0.991,
+      "Pneumonia-Bacterial": 0.8876,
+      "Pneumonia-Viral": 0.8453,
+      "macro_ovr_auc": 0.9079
+    },
+    "ece": 0.0306,
+    "macro_f1_bootstrap_ci95": [
+      0.7446,
+      0.7858
+    ],
+    "recall_threshold_val": {
+      "threshold": 0.1,
+      "sensitivity": 0.9978,
+      "specificity": 0.8702
+    },
+    "bacterial_viral_error_analysis": {
+      "bacterial_predicted_as_viral_count": 88,
+      "viral_predicted_as_bacterial_count": 170,
+      "missed_pneumonia_as_normal_count": 106,
+      "avg_confidence_on_bv_errors": 0.6822,
+      "top_bacterial_to_viral_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1453_bacteria_3771.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9526,
+          "true_class_prob": 0.0396,
+          "margin": 0.913
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1546_bacteria_4045.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9416,
+          "true_class_prob": 0.0546,
+          "margin": 0.887
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1468_bacteria_3822.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9174,
+          "true_class_prob": 0.0618,
+          "margin": 0.8556
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1403_bacteria_3559.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9137,
+          "true_class_prob": 0.0838,
+          "margin": 0.83
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1642_bacteria_4353.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.9108,
+          "true_class_prob": 0.0816,
+          "margin": 0.8292
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1546_bacteria_4044.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8807,
+          "true_class_prob": 0.1139,
+          "margin": 0.7668
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1460_bacteria_3805.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8492,
+          "true_class_prob": 0.131,
+          "margin": 0.7182
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1635_bacteria_4335.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8453,
+          "true_class_prob": 0.1074,
+          "margin": 0.7379
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1321_bacteria_3359.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8192,
+          "true_class_prob": 0.1785,
+          "margin": 0.6407
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/test/PNEUMONIA/person110_bacteria_531.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Pneumonia-Viral",
+          "pred_confidence": 0.8164,
+          "true_class_prob": 0.1751,
+          "margin": 0.6413
+        }
+      ],
+      "top_viral_to_bacterial_errors": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1145_virus_1902.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9879,
+          "true_class_prob": 0.0116,
+          "margin": 0.9764
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person92_virus_174.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9803,
+          "true_class_prob": 0.0177,
+          "margin": 0.9626
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1176_virus_1997.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9688,
+          "true_class_prob": 0.0307,
+          "margin": 0.9381
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1145_virus_1905.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9652,
+          "true_class_prob": 0.0319,
+          "margin": 0.9333
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1176_virus_1998.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9632,
+          "true_class_prob": 0.0357,
+          "margin": 0.9275
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person110_virus_207.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9574,
+          "true_class_prob": 0.0376,
+          "margin": 0.9198
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person97_virus_180.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.956,
+          "true_class_prob": 0.0378,
+          "margin": 0.9181
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person97_virus_181.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9377,
+          "true_class_prob": 0.0544,
+          "margin": 0.8834
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1463_virus_2516.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9322,
+          "true_class_prob": 0.061,
+          "margin": 0.8712
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person309_virus_631.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Pneumonia-Bacterial",
+          "pred_confidence": 0.9303,
+          "true_class_prob": 0.0687,
+          "margin": 0.8616
+        }
+      ],
+      "missed_pneumonia_cases": [
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/test/PNEUMONIA/person154_bacteria_728.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9916,
+          "true_class_prob": 0.0031,
+          "margin": 0.9885
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1469_virus_2547.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9778,
+          "true_class_prob": 0.0141,
+          "margin": 0.9638
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person86_virus_159.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9746,
+          "true_class_prob": 0.0164,
+          "margin": 0.9581
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person8_bacteria_37.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9745,
+          "true_class_prob": 0.0054,
+          "margin": 0.9691
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person275_virus_565.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.964,
+          "true_class_prob": 0.0219,
+          "margin": 0.9421
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/test/PNEUMONIA/person153_bacteria_726.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9621,
+          "true_class_prob": 0.0077,
+          "margin": 0.9544
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person279_virus_576.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9522,
+          "true_class_prob": 0.0244,
+          "margin": 0.9279
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person1480_virus_2566.jpeg",
+          "true_class": "Pneumonia-Viral",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9408,
+          "true_class_prob": 0.0468,
+          "margin": 0.894
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person35_bacteria_178.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9315,
+          "true_class_prob": 0.046,
+          "margin": 0.8855
+        },
+        {
+          "filepath": "/kaggle/input/datasets/paultimothymooney/chest-xray-pneumonia/chest_xray/chest_xray/train/PNEUMONIA/person12_bacteria_46.jpeg",
+          "true_class": "Pneumonia-Bacterial",
+          "pred_class": "Normal",
+          "pred_confidence": 0.9237,
+          "true_class_prob": 0.032,
+          "margin": 0.8917
+        }
+      ],
+      "clinical_interpretation_note": "Bacterial pneumonia typically presents as focal lobar consolidation, whereas viral pneumonia shows diffuse interstitial patterns; early or mixed infections overlap radiographically, explaining why Bacterial <-> Viral dominates errors."
+    },
+    "mcnemar_vs_resnet50": {
+      "b": 147,
+      "c": 92,
+      "p_value": 0.00048,
+      "significant_0_05": true
+    }
+  }
+}
