@@ -27,14 +27,15 @@ from src.metrics import CLASSES
 from src.safety import MANDATORY_DISCLAIMER, build_safe_screening_payload
 from src.thesis_baseline import get_reconstructed_original_baseline
 
+BASE_DIR = Path(__file__).resolve().parent
 ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg"}
-UPLOAD_DIR = Path(os.environ.get("UPLOAD_DIR", "uploads"))
-MODEL_DIR = Path(os.environ.get("MODEL_DIR", "saved_models"))
-RESULTS_PATH = Path(os.environ.get("UPGRADED_RESULTS_JSON", "results/upgraded_metrics.json"))
-EXTERNAL_RESULTS_PATH = Path(os.environ.get("EXTERNAL_RESULTS_JSON", "results/external_validation_rsna.json"))
+UPLOAD_DIR = Path(os.environ.get("UPLOAD_DIR", str(BASE_DIR / "uploads")))
+MODEL_DIR = Path(os.environ.get("MODEL_DIR", str(BASE_DIR / "saved_models")))
+RESULTS_PATH = Path(os.environ.get("UPGRADED_RESULTS_JSON", str(BASE_DIR / "results/upgraded_metrics.json")))
+EXTERNAL_RESULTS_PATH = Path(os.environ.get("EXTERNAL_RESULTS_JSON", str(BASE_DIR / "results/external_validation_rsna.json")))
 DEFAULT_SCREENING_THRESHOLD = float(os.environ.get("PNEUMONIA_THRESHOLD", "0.35"))
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=str(BASE_DIR / "templates"), static_folder=str(BASE_DIR / "static"))
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", os.urandom(24))
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB upload cap
 

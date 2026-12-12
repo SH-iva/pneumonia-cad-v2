@@ -6,7 +6,6 @@ import base64
 import io
 from typing import Optional, Tuple
 
-import cv2
 import numpy as np
 from PIL import Image
 
@@ -71,19 +70,24 @@ def compute_gradcam_plus_plus(
     return cam.astype(np.float32)
 
 
+def _jet_colormap_rgb(norm_01: np.ndarray) -> np.ndarray:
+    v = np.clip(norm_01, 0.0, 1.0)
+    r = np.clip(1.5 - np.abs(4.0 * v - 3.0), 0.0, 1.0)
+    g = np.clip(1.5 - np.abs(4.0 * v - 2.0), 0.0, 1.0)
+    b = np.clip(1.5 - np.abs(4.0 * v - 1.0), 0.0, 1.0)
+    return (np.stack([r, g, b], axis=-1) * 255.0).astype(np.uint8)
+
+
 def overlay_heatmap_on_image(
     original_rgb: np.ndarray,
     heatmap: np.ndarray,
     alpha: float = 0.45,
 ) -> np.ndarray:
-    """Blend a [0, 1] heatmap onto an RGB uint8 X-ray image."""
     h, w = original_rgb.shape[:2]
-    hm_resized = cv2.resize(np.clip(heatmap, 0.0, 1.0), (w, h))
-    hm_uint8 = np.uint8(255 * hm_resized)
-    hm_bgr = cv2.applyColorMap(hm_uint8, cv2.COLORMAP_JET)
-    hm_rgb = cv2.cvtColor(hm_bgr, cv2.COLOR_BGR2RGB)
-    blended = cv2.addWeighted(original_rgb.astype(np.uint8), 1.0 - alpha, hm_rgb, alpha, 0)
-    return blended
+    hm_pil = Image.fromarray((np.clip(heatmap, 0.0, 1.0) * 255.0).astype(np.uint8)).resize((w, h), Image.BILINEAR)
+    hm_resized = np.asarray(hm_pil, dtype=np.float32) / 255.0
+    hm_rgb = _jet_colormap_rgb(hm_resized).astype(np.float32)
+    return np.clip(original_rgb.astype(np.float32) * (1.0 - alpha) + hm_rgb * alpha, 0.0, 255.0).astype(np.uint8)
 
 
 def array_to_base64_png(rgb_array: np.ndarray) -> str:

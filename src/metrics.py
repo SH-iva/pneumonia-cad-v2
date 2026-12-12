@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import math
+from statistics import NormalDist
 from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
-from scipy import stats
 
 CLASSES = ["Normal", "Pneumonia-Bacterial", "Pneumonia-Viral"]
 
@@ -15,7 +15,7 @@ def wilson_ci(successes: int, total: int, alpha: float = 0.05) -> Tuple[float, f
     """Return (proportion, lower, upper) using the Wilson score interval."""
     if total <= 0:
         return 0.0, 0.0, 0.0
-    z = stats.norm.ppf(1.0 - alpha / 2.0)
+    z = NormalDist().inv_cdf(1.0 - alpha / 2.0)
     p = successes / total
     denom = 1.0 + (z**2) / total
     center = (p + (z**2) / (2.0 * total)) / denom
@@ -103,8 +103,18 @@ def binary_roc_auc(y_true_bin: np.ndarray, y_score: np.ndarray) -> float:
     neg = y_score[y_true_bin == 0]
     if len(pos) == 0 or len(neg) == 0:
         return float("nan")
-    u_stat, _ = stats.mannwhitneyu(pos, neg, alternative="greater")
-    return float(u_stat / (len(pos) * len(neg)))
+    scores = np.concatenate([pos, neg])
+    order = np.argsort(scores, kind="mergesort")
+    s = scores[order]
+    ranks = np.empty(len(scores), dtype=float)
+    i = 0
+    while i < len(s):
+        j = i
+        while j + 1 < len(s) and s[j + 1] == s[i]:
+            j += 1
+        ranks[order[i : j + 1]] = 0.5 * (i + j) + 1.0
+        i = j + 1
+    return float((float(np.sum(ranks[: len(pos)])) - len(pos) * (len(pos) + 1) / 2.0) / (len(pos) * len(neg)))
 
 
 def multiclass_ovr_auc(y_true: Sequence[int], y_prob: np.ndarray, class_names: Sequence[str] = CLASSES) -> Dict[str, float]:
@@ -184,11 +194,11 @@ def mcnemar_test(y_true: Sequence[int], pred_a: Sequence[int], pred_b: Sequence[
         return {"b": b, "c": c, "p_value": 1.0, "significant_0_05": False}
     # Exact binomial test for small discordant counts, continuity-corrected chi2 otherwise
     if n_disc < 25:
-        res = stats.binomtest(min(b, c), n=n_disc, p=0.5, alternative="two-sided")
-        p_val = float(res.pvalue)
+        k = min(b, c)
+        p_val = min(1.0, 2.0 * sum(math.comb(n_disc, i) for i in range(k + 1)) * (0.5 ** n_disc))
     else:
-        chi2 = ((abs(b - c) - 1.0) ** 2) / n_disc
-        p_val = float(stats.chi2.sf(chi2, df=1))
+        z = (abs(b - c) - 1.0) / math.sqrt(n_disc)
+        p_val = math.erfc(max(z, 0.0) / math.sqrt(2.0))
     return {"b": b, "c": c, "p_value": round(p_val, 5), "significant_0_05": p_val < 0.05}
 
 
