@@ -40,6 +40,7 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", os.urandom(24))
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB upload cap
 
 LOADED_MODELS: Dict[str, object] = {}
+LOADED_ONNX: Dict[str, dict] = {}
 
 
 def _is_allowed_file(filename: str) -> bool:
@@ -62,26 +63,40 @@ def get_model_threshold(model_key: str) -> float:
 
 
 def load_trained_models() -> None:
-    """Lazy-load any available .keras models from MODEL_DIR."""
+    """Lazy-load .keras models (TensorFlow) or quantized .onnx models (ONNX Runtime / Vercel)."""
     try:
         import tensorflow as tf  # type: ignore
+        preprocess_map = {
+            "densenet121": tf.keras.applications.densenet.preprocess_input,
+            "efficientnetv2s": tf.keras.applications.efficientnet_v2.preprocess_input,
+            "resnet50": tf.keras.applications.resnet50.preprocess_input,
+            "mobilenetv2": tf.keras.applications.mobilenet_v2.preprocess_input,
+        }
+        for key in ("densenet121", "efficientnetv2s", "resnet50", "mobilenetv2"):
+            candidate = MODEL_DIR / f"{key}_best.keras"
+            if candidate.exists():
+                LOADED_MODELS[key] = tf.keras.models.load_model(
+                    candidate,
+                    compile=False,
+                    safe_mode=False,
+                    custom_objects={"preprocess_input": preprocess_map[key]},
+                )
     except ImportError:
-        return
-    preprocess_map = {
-        "densenet121": tf.keras.applications.densenet.preprocess_input,
-        "efficientnetv2s": tf.keras.applications.efficientnet_v2.preprocess_input,
-        "resnet50": tf.keras.applications.resnet50.preprocess_input,
-        "mobilenetv2": tf.keras.applications.mobilenet_v2.preprocess_input,
-    }
-    for key in ("densenet121", "efficientnetv2s", "resnet50", "mobilenetv2"):
-        candidate = MODEL_DIR / f"{key}_best.keras"
-        if candidate.exists():
-            LOADED_MODELS[key] = tf.keras.models.load_model(
-                candidate,
-                compile=False,
-                safe_mode=False,
-                custom_objects={"preprocess_input": preprocess_map[key]},
-            )
+        pass
+
+    try:
+        import onnxruntime as ort  # type: ignore
+        for key in ("densenet121", "efficientnetv2s", "resnet50", "mobilenetv2"):
+            if key in LOADED_MODELS:
+                continue
+            onnx_file = MODEL_DIR / f"{key}_int8.onnx"
+            if onnx_file.exists():
+                sess = ort.InferenceSession(str(onnx_file), providers=["CPUExecutionProvider"])
+                cam_path = MODEL_DIR / f"{key}_cam_weights.npy"
+                cam_w = np.load(cam_path) if cam_path.exists() else None
+                LOADED_ONNX[key] = {"session": sess, "input_name": sess.get_inputs()[0].name, "cam_weights": cam_w}
+    except ImportError:
+        pass
 
 
 def preprocess_for_inference(img_path: Path, target_size=(224, 224)) -> np.ndarray:
@@ -132,7 +147,7 @@ def health():
     return jsonify(
         {
             "status": "ok",
-            "loaded_models": list(LOADED_MODELS.keys()),
+            "loaded_models": list(dict.fromkeys(list(LOADED_MODELS.keys()) + list(LOADED_ONNX.keys()))),
             "default_screening_threshold": DEFAULT_SCREENING_THRESHOLD,
             "model_thresholds": {k: get_model_threshold(k) for k in ("densenet121", "efficientnetv2s", "resnet50", "mobilenetv2")},
             "disclaimer": MANDATORY_DISCLAIMER,
@@ -169,7 +184,7 @@ def predict():
     if not myfile.filename or not _is_allowed_file(myfile.filename):
         return jsonify({"error": "Unsupported file type. Upload PNG or JPEG."}), 400
 
-    if model_key not in LOADED_MODELS:
+    if model_key not in LOADED_MODELS and model_key not in LOADED_ONNX:
         return (
             jsonify(
                 {
@@ -185,10 +200,17 @@ def predict():
     saved_path = UPLOAD_DIR / safe_name
     myfile.save(saved_path)
 
+    fmap_onnx = None
     try:
         x_in = preprocess_for_inference(saved_path)
-        model = LOADED_MODELS[model_key]
-        probs_raw = model.predict(x_in, verbose=0)[0]
+        if model_key in LOADED_MODELS:
+            model = LOADED_MODELS[model_key]
+            probs_raw = model.predict(x_in, verbose=0)[0]
+        else:
+            entry = LOADED_ONNX[model_key]
+            outs = entry["session"].run(None, {entry["input_name"]: x_in})
+            probs_raw = next(o[0] for o in outs if o.ndim == 2)
+            fmap_onnx = next((o[0] for o in outs if o.ndim == 4), None)
         probs_dict = {cls: float(probs_raw[i]) for i, cls in enumerate(CLASSES)}
     except Exception as exc:
         return jsonify({"error": f"Model inference failed: {exc}"}), 500
@@ -200,11 +222,20 @@ def predict():
     )
 
     try:
-        heatmap = compute_gradcam_plus_plus(model, x_in, class_idx=int(np.argmax(probs_raw)))
-        overlay = overlay_heatmap_on_image(x_in[0], heatmap)
-        payload["gradcam_overlay_base64_png"] = array_to_base64_png(overlay)
+        pred_idx = int(np.argmax(probs_raw))
+        if model_key in LOADED_MODELS:
+            heatmap = compute_gradcam_plus_plus(LOADED_MODELS[model_key], x_in, class_idx=pred_idx)
+        elif fmap_onnx is not None and LOADED_ONNX[model_key]["cam_weights"] is not None:
+            w = LOADED_ONNX[model_key]["cam_weights"][:, pred_idx]
+            cam = np.maximum(np.tensordot(fmap_onnx, w, axes=([-1], [0])), 0.0)
+            heatmap = (cam / cam.max()).astype(np.float32) if cam.max() > 0 else cam.astype(np.float32)
+        else:
+            heatmap = None
+        if heatmap is not None:
+            overlay = overlay_heatmap_on_image(x_in[0], heatmap)
+            payload["gradcam_overlay_base64_png"] = array_to_base64_png(overlay)
     except Exception as exc:
-        payload["gradcam_warning"] = f"Grad-CAM++ unavailable: {exc}"
+        payload["gradcam_warning"] = f"CAM heatmap unavailable: {exc}"
 
     return jsonify(payload)
 

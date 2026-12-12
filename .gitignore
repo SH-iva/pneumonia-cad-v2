@@ -32,3 +32,5 @@ secrets.json
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+!saved_models/*.onnx
+!saved_models/*.npy
